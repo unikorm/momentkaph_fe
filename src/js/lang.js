@@ -29,6 +29,11 @@ function detect() {
     .find((base) => SUPPORTED.includes(base)) ?? DEFAULT;
 }
 
+/** <br> is the only markup the dictionaries use; the CSP forbids innerHTML. */
+function withLineBreaks(text) {
+  return text.split(/<br\s*\/?>/).flatMap((line, i) => (i ? [document.createElement('br'), line] : [line]));
+}
+
 async function apply(lang) {
   document.documentElement.lang = lang;
 
@@ -36,7 +41,7 @@ async function apply(lang) {
     const dict = await (await fetch(`lang/${lang}.json`)).json();
 
     for (const el of document.querySelectorAll('[data-i18n]')) {
-      if (dict[el.dataset.i18n]) el.innerHTML = dict[el.dataset.i18n];
+      if (dict[el.dataset.i18n]) el.replaceChildren(...withLineBreaks(dict[el.dataset.i18n]));
     }
     for (const el of document.querySelectorAll('[data-i18n-ph]')) {
       if (dict[el.dataset.i18nPh]) el.placeholder = dict[el.dataset.i18nPh];
