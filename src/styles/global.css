@@ -34,3 +34,19 @@ body {
   font-display: block;
   unicode-range: U+0000-00FF, U+0100-017F, U+2013-2014, U+2018-201E, U+2026, U+20AC;
 }
+
+/* Animate navigations between pages. Both pages have to opt in, and every page loads
+   this file. Unsupported browsers ignore the rule and navigate as before. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+/* The home tile and the gallery hero have different proportions: crop, don't stretch. */
+::view-transition-old(gallery-hero),
+::view-transition-new(gallery-hero) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

@@ -35,6 +35,7 @@
   <link rel="stylesheet" href="styles/global.css">
   <link rel="stylesheet" href="styles/index.css">
   <link rel="stylesheet" href="styles/nav.css">
+  <script type="module" src="js/pageTransition.js" blocking="render"></script>
   <script type="module" src="js/index.js"></script>
   <!-- <script type="module" src="js/lang.js"></script> -->
 </head>
@@ -42,7 +43,7 @@
 <body>
   <div class="photo_grid">
     <div class="grid_item weddings">
-      <a class="image_container" rel="prefetch" href="gallery.html?type=weddings">
+      <a class="image_container" href="gallery.html?type=weddings">
         <img src="assets/gallery_weddings_smaller.avif" alt="Svadby" fetchpriority="high">
         <span data-i18n="gallery.tile.weddings">Svadby</span>
       </a>
@@ -50,9 +51,9 @@
     <div class="grid_item empty">
       <div class="empty_section">
         <nav>
-          <a rel="prefetch" href="about-me.html" data-i18n="nav.aboutMe">O mne</a>
+          <a href="about-me.html" data-i18n="nav.aboutMe">O mne</a>
           <a href="index.html" class="activeLink" data-i18n="nav.gallery">Galéria</a>
-          <a rel="prefetch" href="contact-me.html" data-i18n="nav.contact">Kontakt</a>
+          <a href="contact-me.html" data-i18n="nav.contact">Kontakt</a>
         </nav>
         <img src="assets/about_photo.avif" alt="to som ja">
       </div>
