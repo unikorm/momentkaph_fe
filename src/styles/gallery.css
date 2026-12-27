@@ -234,10 +234,122 @@ body {
   width: 100%;
   break-inside: avoid;
 
+  button {
+    all: unset;
+    display: block;
+    cursor: zoom-in;
+  }
+
+  button:focus-visible {
+    outline: 3px solid var(--MOSS);
+    outline-offset: -3px;
+  }
+
   img {
     max-width: 100%;
     height: auto;
   }
+}
+
+/* ---- full-size photo viewer (viewer.js) ---- */
+.viewer {
+  view-transition-name: viewer; /* its own layer, so it fades in over the fixed menu */
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  color: var(--MOSS);
+  background-color: var(--BUTTER);
+
+  button {
+    all: unset;
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    cursor: pointer;
+  }
+
+  button:focus-visible {
+    outline: 3px solid var(--MOSS);
+  }
+
+  button:disabled {
+    opacity: 0.2;
+    cursor: default;
+  }
+}
+
+.viewer-strip {
+  display: flex;
+  height: 100%;
+  overflow: auto hidden;
+  overscroll-behavior: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.viewer-slide {
+  flex: 0 0 100%;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 3.5rem 4rem;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+
+  img {
+    max-width: 100%;
+    max-height: calc(100dvh - 7rem);
+    width: auto;
+    height: auto;
+  }
+}
+
+.viewer-counter {
+  position: absolute;
+  bottom: 1rem;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  font-size: 1.4rem;
+  pointer-events: none;
+}
+
+.viewer .viewer-close {
+  top: 0.25rem;
+  right: 0.25rem;
+  font-size: 2.5rem;
+}
+
+.viewer .viewer-prev,
+.viewer .viewer-next {
+  top: calc(50% - 1.5rem);
+
+  img {
+    height: 3rem;
+  }
+}
+
+.viewer .viewer-prev {
+  left: 0.5rem;
+}
+
+.viewer .viewer-next {
+  right: 0.5rem;
+  rotate: 180deg;
+}
+
+::view-transition-old(viewer-photo),
+::view-transition-new(viewer-photo) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .error-message {
@@ -310,6 +422,10 @@ body {
     align-items: center;
     gap: 2rem;
   }
+
+  .viewer-slide {
+    padding: 3.5rem 0;
+  }
 }
 
 @media screen and (max-width: 540px) {
@@ -334,6 +450,14 @@ body {
 
   .image-card {
     padding: 0 0;
+  }
+}
+
+/* Touch screens swipe through the viewer */
+@media (hover: none) and (pointer: coarse) {
+  .viewer .viewer-prev,
+  .viewer .viewer-next {
+    display: none;
   }
 }
 

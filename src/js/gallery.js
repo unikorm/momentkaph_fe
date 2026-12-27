@@ -1,4 +1,5 @@
 import { wireCarousel } from './carousel.js';
+import { wireViewer, closeViewer } from './viewer.js';
 
 const COLUMN_COUNT = 3;
 
@@ -163,6 +164,7 @@ function markActiveBabiesLink(active) {
 function showSubtype(next) {
   activeType = next;
   markActiveBabiesLink(next);
+  closeViewer(); // the back button can get here with a photo open
   els.grid.replaceChildren();
   loadImages(next).catch(showError);
 }
@@ -189,20 +191,22 @@ async function loadImages(galleryType) {
   if (token !== requestToken) return;
   if (!Array.isArray(images) || !images.length) return;
 
-  els.grid.replaceChildren(...buildColumns(images));
+  const cards = images.map(imageCard);
+  els.grid.replaceChildren(...buildColumns(cards));
+  wireViewer(cards.map((card) => card.querySelector('button')));
   els.grid.hidden = false;
 }
 
 /** Round-robin fill, same as columns[index % COLUMN_COUNT] in the component. */
-function buildColumns(images) {
+function buildColumns(cards) {
   const columns = Array.from({ length: COLUMN_COUNT }, () => {
     const column = document.createElement('div');
     column.className = 'image-column';
     return column;
   });
 
-  images.forEach((image, index) => {
-    columns[index % COLUMN_COUNT].append(imageCard(image));
+  cards.forEach((card, index) => {
+    columns[index % COLUMN_COUNT].append(card);
   });
 
   return columns;
@@ -212,7 +216,7 @@ function buildColumns(images) {
  * No BreakpointObserver here: srcset/sizes lets the browser pick the mobile or
  * full file itself, and it re-picks on resize or rotate for free.
  */
-function imageCard(image) {
+function imageCard(image, index) {
   const card = document.createElement('div');
   card.className = 'image-card';
   if (image.width && image.height) {
@@ -233,7 +237,12 @@ function imageCard(image) {
     img.sizes = '33vw';
   }
 
-  card.append(img);
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.setAttribute('aria-label', `Zväčšiť fotografiu ${index + 1}`);
+  button.append(img);
+
+  card.append(button);
   return card;
 }
 
