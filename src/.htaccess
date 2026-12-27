@@ -101,6 +101,11 @@ ErrorDocument 404 /404.html
     AddType font/woff2 .woff2
 </IfModule>
 
+# browsers ignore speculation rules served as plain application/json
+<Files "speculationrules.json">
+    ForceType application/speculationrules+json
+</Files>
+
 # headers module to set custom headers in HTTP response
 <IfModule mod_headers.c>
 
@@ -136,6 +141,14 @@ ErrorDocument 404 /404.html
     # no-cache = always revalidate; Apache answers a cheap 304 when nothing changed.
     <FilesMatch "\.(html|webmanifest|js|css)$">
         Header always set Cache-Control "no-cache, must-revalidate"
+    </FilesMatch>
+
+    # prefetch/prerender the page behind a link while the visitor is hovering it.
+    # sent as a header, so the CSP does not have to allow any inline script.
+    # galleries are only prefetched (HTML, no JS): prerendering would call the gallery API,
+    # which nginx limits to 10 requests a minute per visitor.
+    <FilesMatch "\.html$">
+        Header set Speculation-Rules "\"/speculationrules.json\""
     </FilesMatch>
 
     # images, icons, fonts - cache for 2592000 seconds ~ 1 month

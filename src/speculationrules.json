@@ -1,0 +1,14 @@
+{
+  "prefetch": [
+    {
+      "where": { "href_matches": "/*" },
+      "eagerness": "moderate"
+    }
+  ],
+  "prerender": [
+    {
+      "where": { "href_matches": ["/", "/index.html", "/about-me.html", "/contact-me.html"] },
+      "eagerness": "moderate"
+    }
+  ]
+}

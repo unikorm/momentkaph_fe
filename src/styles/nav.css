@@ -23,6 +23,7 @@ nav a.activeLink {
   padding: 0;
   margin: 0;
   z-index: 3;
+  view-transition-name: menu; /* stays put, and above the hero, while pages change */
 }
 
 .menu_container nav {

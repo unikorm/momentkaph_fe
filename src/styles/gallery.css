@@ -32,6 +32,7 @@ body {
 }
 
 .title-for-gallery img {
+  view-transition-name: gallery-hero; /* paired with the clicked tile in pageTransition.js */
   width: 100%;
   height: 100%;
   object-fit: cover;
