@@ -95,6 +95,11 @@ textarea {
 textarea {
   line-height: 1;
   resize: none;
+  /* grow with the message, from 3 lines up to 9, then scroll. 1.46rem is padding + border,
+     37rem is the rest of the page, which on desktop is one screen tall and cannot scroll */
+  field-sizing: content;
+  min-height: calc(3lh + 1.46rem);
+  max-height: min(9lh + 1.46rem, 100dvh - 37rem);
 }
 
 input::placeholder,
@@ -108,8 +113,9 @@ textarea:focus {
   border-color: var(--MOSS);
 }
 
-form.submitted input:invalid,
-form.submitted textarea:invalid {
+/* :user-invalid waits until the visitor has left the field or tried to submit */
+input:user-invalid,
+textarea:user-invalid {
   border-color: var(--DANGER-SMOOTH);
 }
 
@@ -128,7 +134,7 @@ input:-webkit-autofill:active {
 
 .error-message {
   display: none;
-  color: var(--DANGER-SMOOTH);
+  color: var(--BUTTER); /* the danger red is unreadable on sage; the border carries the red */
   font: var(--FONT-PRIMARY);
   font-size: 1.05rem;
   letter-spacing: 1px;
@@ -141,7 +147,7 @@ input:-webkit-autofill:active {
   bottom: 0.25rem;
 }
 
-form.submitted .box:has(:invalid) .error-message {
+.box:has(:user-invalid) .error-message {
   display: block;
 }
 

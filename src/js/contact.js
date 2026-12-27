@@ -30,11 +30,10 @@ form.addEventListener('submit', async (event) => {
       body: JSON.stringify(Object.fromEntries(new FormData(form))),
     });
     setStatus(res.ok ? 'success' : 'error');
+    if (res.ok) form.reset(); // on failure keep the message, so it can be sent again
   } catch {
     setStatus('error');
   } finally {
-    form.reset();
-    form.classList.remove('submitted');
     button.disabled = false;
   }
 });
