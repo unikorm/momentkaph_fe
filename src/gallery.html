@@ -204,6 +204,16 @@
 
     <div class="image-grid" id="image-grid"></div>
   </div>
+
+  <dialog class="viewer" id="viewer" aria-label="Prehliadač fotografií">
+    <div class="viewer-strip"></div>
+    <p class="viewer-counter" aria-live="polite"></p>
+    <button type="button" class="viewer-prev" aria-label="Predchádzajúca fotografia"><img src="assets/arrow.svg"
+        alt=""></button>
+    <button type="button" class="viewer-next" aria-label="Ďalšia fotografia"><img src="assets/arrow.svg"
+        alt=""></button>
+    <button type="button" class="viewer-close" command="close" commandfor="viewer" aria-label="Zavrieť">×</button>
+  </dialog>
 </body>
 
 </html>
